@@ -69,7 +69,7 @@ My background combines **production data engineering** with **5 years of scienti
 
 | Category | Tools |
 |---|---|
-| **Languages** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-005C84?style=flat&logo=postgresql&logoColor=white) |
+| **Languages** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-005C84?style=flat&logo=postgresql&logoColor=white) ![Java](https://img.shields.io/badge/Java-orange?style=flat&logo=openjdk)|
 | **Big Data** | ![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=flat&logo=apache-spark&logoColor=white) ![Dask](https://img.shields.io/badge/Dask-FDA061?style=flat&logoColor=white) |
 | **Cloud (AWS)** | ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat&logo=amazon-aws&logoColor=white) ![Glue](https://img.shields.io/badge/AWS%20Glue-FF9900?style=flat&logo=amazon-aws&logoColor=white) ![S3](https://img.shields.io/badge/S3-569A31?style=flat&logo=amazon-s3&logoColor=white) ![Athena](https://img.shields.io/badge/Athena-232F3E?style=flat&logo=amazon-aws&logoColor=white) |
 | **Data Formats** | ![Parquet](https://img.shields.io/badge/Parquet-50ABF1?style=flat&logoColor=white) ![NetCDF](https://img.shields.io/badge/NetCDF-0078D4?style=flat&logoColor=white) ![JSON](https://img.shields.io/badge/JSON-000000?style=flat&logo=json&logoColor=white) |
