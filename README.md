@@ -11,13 +11,15 @@
 
 **I turn large volumes of sensor and satellite data into tables and tools people can rely on.**
 
-- **In production:** AWS and PySpark pipelines for **BMW and Audi**, millions of sensor records daily
+- **In production:** AWS and PySpark pipelines for **BMW and Audi**, millions of sensor records daily. Cut a core daily job from **8 hours to 5**
 - **In research:** 20+ TB of satellite and climate data, a PhD and four first-authored papers
-- **In open source:** data pipelines that recover by themselves, and Rust engines up to 115× faster than the standard Python tool
+- **In open source:** a data pipeline designed to recover by itself, and a Rust engine that renders a full-disk satellite image in about 0.3 seconds
 
 ## Experience
 
 **Data Engineer, NIKI Digital Engineering** · Jun 2024 – present · remote
+- Cut a daily processing job from **8 hours to 5**. It flattens raw, nested JSON-like data into hundreds of tables
+- Reduced the run time of several post-processing jobs by about **30%**
 - Build production ETL for BMW and Audi vehicle data with AWS Glue, PySpark, S3 and Athena
 - Design the tables and schemas behind production analytics, together with stakeholders
 - Develop SQL transformations and data-quality checks for time-series sensor data
@@ -67,7 +69,7 @@ Writes cloud-ready Zarr v3 to S3, GCS or disk, with crash-safe commits, backfill
 
 ### ⚡ [fcirgb](https://github.com/mixstam1821/fcirgb): a full-disk satellite image in about 0.3 seconds
 
-A Rust engine with a Python API. **80–115× faster** than satpy's nearest-neighbour resampler, with 4–7× less memory. The [benchmark](https://github.com/mixstam1821/fcirgb#benchmarks) lists the hardware, the method and the engines it does not beat.
+A Rust engine with a Python API. **80–115× faster** than satpy's nearest-neighbour resampler, with 4–7× less memory. The [benchmark](https://github.com/mixstam1821/fcirgb#benchmarks) lists the hardware, the method and every engine tested.
 `Rust` `Python` `HDF5`
 
 ### Also
