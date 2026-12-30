@@ -9,11 +9,13 @@
   <a href="mailto:mixstam1453@gmail.com"><b>Email</b></a>
 </p>
 
-**I turn large volumes of sensor and satellite data into tables and tools people can rely on.**
+**I build data pipelines for BMW and Audi vehicle data, and open-source tools that make satellite data fast and easy to use.**
 
-- **In production:** AWS and PySpark pipelines for **BMW and Audi**, millions of sensor records daily. Cut a core daily job from **8 hours to 5**
-- **In research:** 20+ TB of satellite and climate data, a PhD and four first-authored papers
-- **In open source:** a data pipeline designed to recover by itself, and a Rust engine that renders a full-disk satellite image in about 0.3 seconds
+- **In production:** AWS and PySpark pipelines over millions of sensor records a day. Cut a core daily job from **8 hours to 5**
+- **In open source:** Airflow and dbt pipelines, Rust engines, forecasts verified on real data, and **4 packages on PyPI**
+- **In research:** a PhD on 20+ TB of satellite and climate data, with four first-author papers
+
+Open to **data engineering** and **scientific software** roles · [mixstam1453@gmail.com](mailto:mixstam1453@gmail.com)
 
 ## Experience
 
@@ -29,7 +31,42 @@
 - Built CLARISC, a cloud database that integrates EUMETSAT and NASA datasets
 - Engineered pipelines for 20+ TB of multi-dimensional data with Python, xarray, Dask and SQL
 
-## Selected projects
+## Open-source projects
+
+### 🔧 Data engineering
+
+| Project | What it does | Built with |
+|:---|:---|:---|
+| [**mtgflow**](https://github.com/mixstam1821/mtgflow) | Scheduled pipeline from real Meteosat images to tested SQL tables. Finds and fills its own gaps | Airflow, dbt, Postgres, S3, Grafana, Docker |
+| [**heatlake**](https://github.com/mixstam1821/heatlake) | 60+ years of weather station records turned into heatwave statistics. Same code on a laptop or on AWS | PySpark, dbt, Airflow, Glue, Athena, Terraform |
+| [**fcicube**](https://github.com/mixstam1821/fcicube) | Turns about 40 satellite files every 10 minutes into one cloud datacube, with crash-safe writes and backfills. `pip install fcicube` | Python, Zarr, S3, Docker, Kubernetes |
+
+### ⚡ High-performance scientific software
+
+| Project | What it does | Built with |
+|:---|:---|:---|
+| [**aktina**](https://github.com/mixstam1821/aktina) | Solar and thermal radiation maps from satellite and reanalysis files, built on ECMWF's ecRad and RTE+RRTMGP. [Checked against ground stations](https://mixstam1821.github.io/aktina/validation/) in 17 places | Rust, Python (PyO3), NetCDF |
+| [**fcirgb**](https://github.com/mixstam1821/fcirgb) | Full-disk satellite image in about 0.3 s on a laptop, [80–115× faster](https://github.com/mixstam1821/fcirgb#benchmarks) than satpy's nearest-neighbour resampler. `pip install fcirgb` | Rust, Python (PyO3), HDF5 |
+| [**fastsl2p**](https://github.com/mixstam1821/fastsl2p) | Vegetation maps from Sentinel-2: a full tile in about a minute with 1.25 GB of memory. `pip install fastsl2p` | Rust, Python (PyO3), GeoTIFF |
+
+### 🧠 Machine learning and AI
+
+| Project | What it does | Built with |
+|:---|:---|:---|
+| [**fcisun**](https://github.com/mixstam1821/fcisun) | Solar radiation for the next 3 hours, with uncertainty bands, a live map and PV power. Error 14–25% smaller than cloud motion on 8 unseen test days | PyTorch, LightGBM, Zarr, Docker |
+| [**fcibolt**](https://github.com/mixstam1821/fcibolt) | Next-hour lightning forecasts, tested on days the model never saw. Average precision 0.578, against 0.490 for LightGBM | PyTorch, LightGBM, Zarr, Docker |
+| [**limblight**](https://github.com/mixstam1821/limblight) | 5,288 exoplanets, from raw catalogue to tested tables, and a neural network that reads their JWST spectra [in your browser](https://mixstam1821.github.io/limblight/) | DuckDB, dbt, Dagster, PyTorch |
+| [**Tethys**](https://github.com/mixstam1821/Tethys) | Answers climate questions about Greece in plain language, from ERA5 data | LLM tool calling, MCP, FastAPI |
+
+### 🛠️ Developer tools and data apps
+
+| Project | What it does | Built with |
+|:---|:---|:---|
+| [**piotr**](https://github.com/mixstam1821/piotr) | Lightweight code editor with terminal, Git, SSH editing and crash recovery. Linux, Windows and macOS | Rust, egui |
+| [**charmi**](https://github.com/mixstam1821/charmi) | Interactive charts, one-file dashboards and live apps from a DataFrame. `pip install charmi` | Python, ECharts, FastAPI |
+| [**Xenia**](https://github.com/mixstam1821/Xenia) | Satellite and climate files on an interactive 3D globe. [Live demo](https://huggingface.co/spaces/mixstam1453/Xenia) | FastAPI, MapLibre, satpy |
+
+## Two pipelines in detail
 
 ### 🛰️ [mtgflow](https://github.com/mixstam1821/mtgflow): a 10-minute pipeline designed to recover by itself
 
@@ -42,7 +79,7 @@ Turns new Meteosat images into SQL tables of cold storm clouds per region, every
 | The database is lost | Rebuilds the raw tables from Parquet |
 | The main DAG hangs silently | A separate monitoring DAG notices the stale data |
 
-One command starts the whole platform on synthetic demo data, and CI starts that same stack.
+Tested on real data over Greece. A demo on synthetic data starts with one command, and CI starts that same stack.
 `Airflow` `dbt` `Postgres` `S3` `Grafana` `Docker` · [Design decisions and their price](https://github.com/mixstam1821/mtgflow#design-decisions)
 
 ### 🔥 [heatlake](https://github.com/mixstam1821/heatlake): one lakehouse codebase, for a laptop or AWS
@@ -51,7 +88,7 @@ One command starts the whole platform on synthetic demo data, and CI starts that
 
 **Result:** Mediterranean stations now average **32 heatwave days per summer, up from 7** in 1961–1990.
 
-- 60+ years of NOAA station records from 21 countries
+- 60+ years of NOAA records: 21 countries scanned, 125 stations in 8 countries with long enough data to compare
 - Local Spark and DuckDB, or Glue and Athena with Terraform
 - Moving-window percentiles with a single shuffle
 - Safe re-runs, incremental loads and 17 dbt tests
@@ -62,29 +99,20 @@ One command starts the whole platform on synthetic demo data, and CI starts that
 
 <br clear="both"/>
 
-### 🧊 [fcicube](https://github.com/mixstam1821/fcicube): ten days of satellite images in one dataset, not 1,440 zip files
-
-Writes cloud-ready Zarr v3 to S3, GCS or disk, with crash-safe commits, backfills in any order and a repair command. For Europe it downloads only about 9 of the 40 files in each delivery.
-`Python` `S3` `Zarr` `Docker` `Kubernetes CronJob` · `pip install "fcicube[all]"`
-
-### ⚡ [fcirgb](https://github.com/mixstam1821/fcirgb): a full-disk satellite image in about 0.3 seconds
-
-A Rust engine with a Python API. **80–115× faster** than satpy's nearest-neighbour resampler, with 4–7× less memory. The [benchmark](https://github.com/mixstam1821/fcirgb#benchmarks) lists the hardware, the method and every engine tested.
-`Rust` `Python` `HDF5`
-
-### Also
-
-- [**fcibolt**](https://github.com/mixstam1821/fcibolt): next-hour lightning forecasts with PyTorch. Average precision 0.578, against 0.490 for LightGBM
-- [**fastsl2p**](https://github.com/mixstam1821/fastsl2p): Sentinel-2 vegetation maps in Rust. A full tile in about a minute and 1.25 GB of memory
-- [**charmi**](https://github.com/mixstam1821/charmi): interactive charts and one-file dashboards in Python. `pip install charmi`
-
 ## Tools
 
+**Bold** = used in production at work. The rest comes from my open-source projects and research.
+
 | | |
-|---|---|
-| **Used in production** | Python, SQL, PySpark, AWS Glue, Athena, S3, Parquet |
-| **Used in my open-source projects** | Airflow, dbt, Docker, Terraform, GitHub Actions, Postgres, DuckDB, Grafana, Zarr, Rust, PyTorch |
-| **Used in research** | xarray, Dask, NetCDF, EUMETSAT and NASA data |
+|:---|:---|
+| **Languages** | **Python**, **SQL**, **Bash**, Rust, Fortran |
+| **Data processing** | **PySpark**, **Pandas**, DuckDB, Dask, xarray |
+| **Orchestration and modelling** | Airflow, Dagster, dbt |
+| **Cloud and storage** | **AWS Glue**, **Athena**, **S3**, **Parquet**, Postgres, Zarr, NetCDF |
+| **DevOps** | **Git**, **Linux**, Docker, Terraform, GitHub Actions, Grafana |
+| **Testing** | **pytest**, **dbt tests** |
+| **Machine learning** | PyTorch, LightGBM, scikit-learn |
+| **Full-stack development** | Backend: FastAPI, Flask · Frontend: JavaScript, HTML, CSS, ECharts, MapLibre |
 
 ## Peer-reviewed papers, all as first author
 
