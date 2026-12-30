@@ -45,7 +45,7 @@ Open to **data engineering** and **scientific software** roles · [mixstam1453@g
 
 | Project | What it does | Built with |
 |:---|:---|:---|
-| [**aktina**](https://github.com/mixstam1821/aktina) | Solar and thermal radiation maps from satellite and reanalysis files, built on ECMWF's ecRad and RTE+RRTMGP. [Checked against ground stations](https://mixstam1821.github.io/aktina/validation/) in 17 places | Rust, Python (PyO3), NetCDF |
+| [**aktina**](https://github.com/mixstam1821/aktina) | Radiative transfer model for solar (shortwave) and thermal (longwave) radiation, at the ground and at the top of the atmosphere. Built on ECMWF's ecRad and RTE+RRTMGP. [Checked against ground stations](https://mixstam1821.github.io/aktina/validation/) in 17 places | Rust, Python (PyO3), NetCDF |
 | [**fcirgb**](https://github.com/mixstam1821/fcirgb) | Full-disk satellite image in about 0.3 s on a laptop, [80–115× faster](https://github.com/mixstam1821/fcirgb#benchmarks) than satpy's nearest-neighbour resampler. `pip install fcirgb` | Rust, Python (PyO3), HDF5 |
 | [**fastsl2p**](https://github.com/mixstam1821/fastsl2p) | Vegetation maps from Sentinel-2: a full tile in about a minute with 1.25 GB of memory. `pip install fastsl2p` | Rust, Python (PyO3), GeoTIFF |
 
